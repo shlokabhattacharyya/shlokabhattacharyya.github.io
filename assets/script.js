@@ -54,8 +54,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const grid = document.getElementById('photos');
     if (!grid) return;
 
-    const DRIVE_FOLDER = 'folder_id';   // the long id at the end of the folder's URL
-    const DRIVE_KEY    = 'drive_key';   // drive api key, restricted to shlokabhattacharyya.github.io/*
+    const DRIVE_FOLDER = '1iwqxLPfx0acTE1Swoa8pQjOPz3PYN97d';   // the long id at the end of the folder's URL
+    const DRIVE_KEY    = 'AIzaSyC4tEd9nYK9htHNy1jevaqKPwWOL_ESA8k';   // drive api key, restricted to shlokabhattacharyya.github.io/*
 
     fetch(`https://www.googleapis.com/drive/v3/files?q='${DRIVE_FOLDER}'+in+parents+and+mimeType+contains+'image/'+and+trashed=false&fields=files(id,createdTime,imageMediaMetadata(time,width,height,rotation))&pageSize=200&key=${DRIVE_KEY}`)
         .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
