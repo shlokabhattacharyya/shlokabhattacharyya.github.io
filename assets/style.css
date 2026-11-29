@@ -12,6 +12,8 @@
     --header-bg: #f5f0e8;
     --nav-border: #e0ddd6;
     --accent: #2d2d2d;
+    /* left/right page margin: 70% of the old one (old = 900px centered column + 3rem padding) */
+    --side: max(2.1rem, calc(35vw - 281px));
 }
 
 [data-theme="dark"] {
@@ -47,9 +49,7 @@ header {
 }
 
 nav {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 0 3rem;
+    padding: 0 var(--side);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -65,7 +65,7 @@ nav {
 .nav-links a {
     color: var(--text-muted);
     text-decoration: none;
-    font-size: 1rem;
+    font-size: 1.1rem;
     font-weight: 700;
     transition: color 0.15s ease;
     text-transform: lowercase;
@@ -88,7 +88,7 @@ nav {
 .nav-links a[href="/blog"]     { --link-color: #e47545; }
 .nav-links a[href="/projects"] { --link-color: #2c9b3c; }
 .nav-links a[href="/articles"]  { --link-color: #3177B6; }
-.nav-links a[href="/about-me"] { --link-color: #7F66CF; }
+.nav-links a[href="/favorites"] { --link-color: #7F66CF; }
 .nav-links a[href="/photos"]   { --link-color: #f3db65; }
 
 .theme-toggle {
@@ -181,13 +181,11 @@ nav {
 .mobile-menu ul a[href="/blog"]     { --link-color: #e47545; }
 .mobile-menu ul a[href="/projects"] { --link-color: #2c9b3c; }
 .mobile-menu ul a[href="/articles"]  { --link-color: #3177B6; }
-.mobile-menu ul a[href="/about-me"] { --link-color: #7F66CF; }
+.mobile-menu ul a[href="/favorites"] { --link-color: #7F66CF; }
 .mobile-menu ul a[href="/photos"]   { --link-color: #f3db65; }
 
 .container {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 3rem;
+    padding: 3rem var(--side);
 }
 
 .home-profile-img {
@@ -226,13 +224,19 @@ h1 {
 }
 
 h2 {
-    font-size: 1.5rem;
+    font-size: 1.35rem;
     margin-bottom: 1.5rem;
     color: var(--accent);
     font-weight: 700;
     font-family: 'Roboto', sans-serif;
     letter-spacing: 0.5px;
     transition: color 0.2s;
+}
+
+/* sub-headings on the home page ("who i'd like to meet") */
+.home-content h2 {
+    font-size: 1.15rem;
+    margin-bottom: 1rem;
 }
 
 p {
@@ -361,7 +365,8 @@ section {
         gap: 1.2rem;
     }
 
-    h1, h2 { font-size: 1.6rem; }
+    h1 { font-size: 1.6rem; }
+    h2 { font-size: 1.25rem; }
 }
 
 :root {
@@ -479,13 +484,14 @@ section {
 }
 
 /* photos: staggered columns like a vsco grid */
-.photos { columns: 3; column-gap: 10px; color: var(--text-muted); }
+.photos { columns: 5; column-gap: 10px; color: var(--text-muted); }
 .photos img { display: block; width: 100%; height: auto; margin: 0 0 10px; break-inside: avoid; border-radius: 2px;
     background: var(--border); opacity: 0; transition: opacity .4s; }
 .photos img.loaded { opacity: 1; background: none; }
+@media (max-width: 768px) { .photos { columns: 3; } }
 @media (max-width: 560px) { .photos { columns: 2; } }
 
-/* facts table (about me) */
+/* facts table (favorites) */
 .fact { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 9px 0; font-size: 1.05rem; border-top: 1px solid var(--border); }
 .fact:last-of-type { border-bottom: 1px solid var(--border); }
 .fact .key { font-weight: 700; }
